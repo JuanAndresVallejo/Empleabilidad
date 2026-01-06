@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Project Manager</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.4/dist/tailwind.min.css" />
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="app-shell">
+    <div class="hero">
+        <span class="uppercase tracking-[0.4em] text-xs text-slate-300">Access</span>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage projects, tasks, and approvals with full context.</p>
+    </div>
+
+    <div class="card" style="max-width: 420px; margin: 0 auto;">
+        <h2>Login</h2>
+        <div class="space-y-3">
+            <input id="username" class="input" placeholder="Username" />
+            <input id="password" type="password" class="input" placeholder="Password" />
+            <button id="loginBtn" class="btn btn-primary w-full">Login</button>
+            <p class="text-sm text-slate-300">No account? <a class="link" href="/register.html">Register</a></p>
+        </div>
+        <p id="authStatus" class="status"></p>
+    </div>
+</div>
+
+<script src="/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Project Manager</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.4/dist/tailwind.min.css" />
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="app-shell">
+    <div class="hero">
+        <span class="uppercase tracking-[0.4em] text-xs text-slate-300">Onboarding</span>
+        <h1>Create your account</h1>
+        <p>Pick your role to unlock the right permissions for your team.</p>
+    </div>
+
+    <div class="card" style="max-width: 460px; margin: 0 auto;">
+        <h2>Register</h2>
+        <div class="space-y-3">
+            <input id="username" class="input" placeholder="Username" />
+            <input id="email" type="email" class="input" placeholder="Email" />
+            <input id="password" type="password" class="input" placeholder="Password" />
+            <select id="role" class="input">
+                <option value="USER">User</option>
+                <option value="ADMIN">Admin</option>
+            </select>
+            <button id="registerBtn" class="btn btn-accent w-full">Create account</button>
+            <p class="text-sm text-slate-300">Already have an account? <a class="link" href="/login.html">Login</a></p>
+        </div>
+        <p id="authStatus" class="status"></p>
+    </div>
+</div>
+
+<script src="/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project & Task Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.4/dist/tailwind.min.css" />
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="app-shell">
+    <header class="hero">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <span class="eyebrow">Command Center</span>
+                <h1>Project & Task Management</h1>
+                <p>Plan, execute, and audit your work with real-time feedback across every project.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <span id="authBadge" class="badge">Not authenticated</span>
+                <button id="logoutBtn" class="btn btn-secondary hidden" type="button">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="authSection" class="card">
+        <div class="flex items-center justify-between">
+            <h2>Access</h2>
+            <div class="tabs">
+                <button id="loginTab" class="tab active" type="button">Login</button>
+                <button id="registerTab" class="tab" type="button">Register</button>
+            </div>
+        </div>
+        <div id="loginPanel" class="panel">
+            <div class="grid gap-3">
+                <input id="loginUsername" class="input" placeholder="Username" />
+                <input id="loginPassword" type="password" class="input" placeholder="Password" />
+                <button id="loginBtn" class="btn btn-primary">Login</button>
+            </div>
+        </div>
+        <div id="registerPanel" class="panel hidden">
+            <div class="grid gap-3">
+                <input id="registerUsername" class="input" placeholder="Username" />
+                <input id="registerEmail" type="email" class="input" placeholder="Email" />
+                <input id="registerPassword" type="password" class="input" placeholder="Password" />
+                <div class="role-grid">
+                    <button id="roleUser" class="role-card active" type="button">
+                        <span>User</span>
+                        <small>Manage your own projects and tasks.</small>
+                    </button>
+                    <button id="roleAdmin" class="role-card" type="button">
+                        <span>Admin</span>
+                        <small>Oversee users and manage their projects.</small>
+                    </button>
+                </div>
+                <input type="hidden" id="registerRole" value="USER" />
+                <button id="registerBtn" class="btn btn-accent">Create account</button>
+            </div>
+        </div>
+        <p id="authStatus" class="status"></p>
+    </section>
+
+    <section id="appSection" class="grid gap-6 hidden">
+        <div class="card" id="userProjectsCard">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <h2>Your Projects</h2>
+                <button id="loadProjectsBtn" class="btn btn-primary" type="button">Refresh list</button>
+            </div>
+            <div class="grid gap-3 mt-3">
+                <div class="flex flex-wrap gap-3">
+                    <input id="projectName" class="input" placeholder="New project name" />
+                    <button id="createProjectBtn" class="btn btn-secondary" type="button">Create Project</button>
+                </div>
+                <select id="projectSelect" class="input">
+                    <option value="">Select a project</option>
+                </select>
+                <div class="flex flex-wrap gap-3">
+                    <input id="projectRename" class="input" placeholder="Rename selected project" />
+                    <button id="renameProjectBtn" class="btn btn-secondary" type="button">Rename</button>
+                    <button id="activateProjectBtn" class="btn btn-accent" type="button">Activate</button>
+                    <button id="deleteProjectBtn" class="btn btn-danger" type="button">Delete</button>
+                </div>
+            </div>
+            <div id="projectsList" class="projects"></div>
+            <p id="projectStatus" class="status"></p>
+        </div>
+
+        <div class="card" id="userTasksCard">
+            <h2>Project Tasks</h2>
+            <div class="grid gap-3">
+                <div class="flex flex-wrap gap-3">
+                    <input id="taskTitle" class="input" placeholder="New task title" />
+                    <button id="createTaskBtn" class="btn btn-accent" type="button">Create Task</button>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <input id="taskId" class="input" placeholder="Task ID (UUID)" />
+                    <input id="taskRename" class="input" placeholder="Update task title" />
+                    <button id="updateTaskBtn" class="btn btn-secondary" type="button">Update</button>
+                    <button id="completeTaskBtn" class="btn btn-secondary" type="button">Complete</button>
+                    <button id="deleteTaskBtn" class="btn btn-danger" type="button">Delete</button>
+                </div>
+            </div>
+            <div id="tasksList" class="tasks"></div>
+            <p id="taskStatus" class="status"></p>
+        </div>
+
+        <div id="adminSection" class="card hidden">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <h2>Admin: Users</h2>
+                <button id="loadUsersBtn" class="btn btn-primary" type="button">Load Users</button>
+            </div>
+            <div class="admin-grid">
+                <div id="userCards" class="user-cards"></div>
+                <div class="user-detail">
+                    <h3 id="userDetailTitle">Select a user</h3>
+                    <p id="userDetailMeta" class="status"></p>
+                    <div class="grid gap-3 mt-3">
+                        <input id="adminProjectName" class="input" placeholder="New project for user" />
+                        <button id="createUserProjectBtn" class="btn btn-secondary" type="button">Create Project</button>
+                    </div>
+                    <div id="userProjectsList" class="projects"></div>
+                </div>
+            </div>
+            <p id="adminStatus" class="status"></p>
+        </div>
+    </section>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

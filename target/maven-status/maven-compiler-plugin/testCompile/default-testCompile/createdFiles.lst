@@ -1,0 +1,6 @@
+com/example/empleabilidad/application/ActivateProjectServiceTest.class
+com/example/empleabilidad/application/UpdateProjectServiceTest.class
+com/example/empleabilidad/application/CompleteTaskServiceTest.class
+com/example/empleabilidad/application/UpdateTaskServiceTest.class
+com/example/empleabilidad/application/DeleteProjectServiceTest.class
+com/example/empleabilidad/application/DeleteTaskServiceTest.class
